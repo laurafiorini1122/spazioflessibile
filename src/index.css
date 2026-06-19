@@ -1,0 +1,65 @@
+@import '@fontsource-variable/fraunces/index.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-crema text-inchiostro font-sans;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 18px;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-petrolio;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: hsl(14 55% 55% / 0.25);
+  }
+
+  *:focus-visible {
+    outline: 2px solid hsl(195 45% 18%);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-prosa {
+    @apply mx-auto max-w-lettura px-5;
+  }
+
+  .eyebrow {
+    @apply font-sans text-xs uppercase tracking-[0.22em] text-petrolio-medio;
+  }
+
+  .link-sottolineato {
+    @apply underline decoration-1 underline-offset-4 decoration-petrolio/40 hover:decoration-petrolio transition-colors;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
